@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: artemis-stomp
+
+  datasource:
+    url: jdbc:postgresql://localhost:59130/artemis
+    username: artemis
+    password: 9f774551e978474b806e371938ff3a75
+    hikari:
+      pool-name: artemis-discovery
+      minimum-idle: 1
+      maximum-pool-size: 4
+
+  artemis:
+    mode: embedded
+    user: "admin"
+    password: "secret"
+    embedded:
+      persistent: false
+      cluster-password: 1111
+      queues:
+    pool:
+      enabled: true
+      max-connections: 50
+
+
+artemis:
+  cluster:
+    port: 61616
+    host: localhost
+
+logging:
+  level:
+    org.apache.activemq.audit: OFF
+    org.apache.activemq.artemis.core.server: ERROR
+

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>聊天室 · Artemis</title>
+    <style>
+        :root { font-family: system-ui, sans-serif; color-scheme: light; color: #18283a; background: #edf3f7; }
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: clamp(1rem, 7vw, 5rem) 1rem; }
+        main { max-width: 38rem; margin: 0 auto; padding: clamp(1.25rem, 5vw, 2.5rem); background: #fff;
+               border-top: 4px solid #086454; border-radius: .8rem; box-shadow: 0 1rem 3rem #18344912; }
+        h1 { margin: 0 0 1.75rem; font-size: clamp(1.65rem, 5vw, 2.15rem); }
+        form { display: grid; gap: 1.25rem; }
+        label { display: grid; gap: .5rem; font-weight: 600; }
+        input, select, textarea, button { font: inherit; border-radius: .45rem; padding: .7rem .85rem; }
+        input, select, textarea { width: 100%; border: 1px solid #8496a8; color: inherit; background: #fff; }
+        textarea { resize: vertical; font-weight: 400; }
+        button { justify-self: start; border: 0; color: #fff; background: #086454; cursor: pointer; }
+        button:hover { background: #064c41; }
+        button:disabled { opacity: .65; cursor: wait; }
+        :focus-visible { outline: 3px solid #278281; outline-offset: 3px; }
+        #status { color: #086454; margin: 0; min-height: 1.5em; }
+        #status[data-error="true"] { color: #a32222; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>聊天室</h1>
+    <p id="status" role="status">正在连接…</p>
+    <label>我的聊天 ID<input id="identity" readonly placeholder="连接后生成"></label>
+    <h2>消息记录</h2>
+    <ul id="history" role="log" style="overflow-wrap:anywhere;white-space:pre-wrap"></ul>
+    <form id="chat">
+        <label>发送方式<select id="mode"><option value="group">群聊</option><option value="private">私聊</option></select></label>
+        <div id="address" hidden><label>收件人聊天 ID<input id="recipient" placeholder="粘贴对方当前的聊天 ID"></label></div>
+        <label>消息内容<textarea id="message" rows="3" maxlength="1000" required></textarea></label>
+        <button id="send" disabled>发送</button>
+    </form>
+</main>
+<script src="vendor/stomp.umd.min.js"></script>
+<script src="chat.js"></script>
+</body>
+</html>
