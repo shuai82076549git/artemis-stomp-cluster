@@ -7,9 +7,9 @@ spring:
     name: artemis-stomp
 
   datasource:
-    url: jdbc:postgresql://localhost:59130/artemis
-    username: artemis
-    password: 9f774551e978474b806e371938ff3a75
+    url: jdbc:postgresql://localhost:5433/artemis
+    username: admin
+    password: admin
     hikari:
       pool-name: artemis-discovery
       minimum-idle: 1

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>节点监控 · Artemis</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #edf3f7; color: #18283a; font: 1rem/1.5 system-ui, sans-serif; }
+        main { max-width: 74rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+        a { color: #086454; }
+        h1 { margin: .65rem 0 .2rem; }
+        #node { overflow-wrap: anywhere; color: #42536a; }
+        dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .7rem; }
+        dl div, section { background: white; border: 1px solid #d6e1e7; border-radius: .65rem; padding: 1rem; }
+        dt { color: #42536a; }
+        dd { margin: .3rem 0 0; color: #086454; font-size: 1.65rem; font-variant-numeric: tabular-nums; }
+        section { margin-top: 1rem; }
+        h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+        .scroll { overflow-x: auto; }
+        table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+        td, th { padding: .55rem; border-bottom: 1px solid #dde5ea; text-align: left; }
+        th { white-space: nowrap; background: #f4f8fa; }
+        #status { color: #42536a; }
+        #status.error { color: #a32222; }
+    </style>
+</head>
+<body>
+<main>
+    <a href="./">返回聊天室</a>
+    <h1>Artemis 节点监控</h1>
+    <div id="node"></div>
+    <p id="status" role="status">正在读取节点数据…</p>
+    <dl>
+        <div><dt>连接数</dt><dd id="connections">—</dd></div>
+        <div><dt>会话数</dt><dd id="sessions">—</dd></div>
+        <div><dt>队列数</dt><dd id="queueCount">—</dd></div>
+        <div><dt>入队消息数</dt><dd id="messagesAdded">—</dd></div>
+        <div><dt>已确认消息数</dt><dd id="messagesAcknowledged">—</dd></div>
+    </dl>
+    <section>
+        <h2>本机队列</h2>
+        <div class="scroll"><table>
+            <thead><tr><th>地址</th><th>队列名称</th><th>路由</th><th>持久队列</th><th>消费者</th><th>消息数</th><th>投递中</th></tr></thead>
+            <tbody id="queues"></tbody>
+        </table></div>
+    </section>
+</main>
+<script>
+    const el = id => document.getElementById(id);
+    async function refresh() {
+        try {
+            const response = await fetch('api/monitor', {signal: AbortSignal.timeout(10000)});
+            if (!response.ok) throw new Error();
+            const data = await response.json();
+            el('node').textContent = '版本 ' + data.version + ' · 节点 ' + data.nodeId;
+            for (const key of ['connections', 'sessions', 'messagesAdded', 'messagesAcknowledged']) {
+                el(key).textContent = data[key].toLocaleString();
+            }
+            el('queueCount').textContent = data.queues.length;
+            const body = el('queues');
+            body.replaceChildren();
+            for (const q of data.queues) {
+                const row = body.insertRow();
+                for (const value of [q.address, q.name, q.routingType, q.durable ? '是' : '否', q.consumers, q.messages, q.delivering]) {
+                    row.insertCell().textContent = value;
+                }
+            }
+            if (!data.queues.length) {
+                const cell = body.insertRow().insertCell();
+                cell.colSpan = 7;
+                cell.textContent = '暂无队列';
+            }
+            el('status').className = '';
+            el('status').textContent = '更新于 ' + new Date().toLocaleTimeString() + ' · 每 5 秒刷新';
+        } catch {
+            el('status').className = 'error';
+            el('status').textContent = '节点数据暂不可用，5 秒后重试。';
+        } finally {
+            setTimeout(refresh, 5000);
+        }
+    }
+    refresh();
+</script>
+</body>
+</html>

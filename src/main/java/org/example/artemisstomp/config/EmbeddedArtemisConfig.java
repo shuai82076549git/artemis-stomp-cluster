@@ -104,6 +104,8 @@ public class EmbeddedArtemisConfig {
                 settings.setExpiryAddress(null);
             });
 
+            broker.setJMXManagementEnabled(true);
+
             //内存满载策略,丢弃新消息
             broker.addAddressSetting("#",
                     new AddressSettings()

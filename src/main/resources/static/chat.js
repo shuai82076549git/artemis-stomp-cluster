@@ -4,6 +4,7 @@ endpoint.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
 const client = new StompJs.Client({
     brokerURL: endpoint.href,
     reconnectDelay: 3000,
+    heartbeatStrategy: StompJs.TickerStrategy.Worker,
     debug: message => console.log('[STOMP]', message)
 });
 
