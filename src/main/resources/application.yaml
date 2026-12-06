@@ -1,6 +1,11 @@
 server:
-  port: 8080
+  port: 8082
 
+
+chat:
+  accounts:
+    alice: 123
+    bob: 123
 
 spring:
   application:
@@ -30,7 +35,7 @@ spring:
 
 artemis:
   cluster:
-    port: 61616
+    port: 61618
     host: localhost
 
 logging:

@@ -1,13 +1,7 @@
 package org.example.artemisstomp.config;
 
-import java.security.Principal;
-import java.util.Map;
 import java.util.Set;
-import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.server.ServerHttpRequest;
-import org.springframework.web.socket.WebSocketHandler;
-import org.springframework.web.socket.server.support.DefaultHandshakeHandler;
 import org.springframework.boot.artemis.autoconfigure.ArtemisProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
@@ -40,14 +34,7 @@ public class StompWebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
-        registry.addEndpoint("/stomp").setHandshakeHandler(new DefaultHandshakeHandler() {
-            @Override
-            protected Principal determineUser(ServerHttpRequest request, WebSocketHandler handler,
-                                              Map<String, Object> attributes) {
-                String id = UUID.randomUUID().toString();
-                return () -> id;
-            }
-        });
+        registry.addEndpoint("/stomp");
     }
 
 
@@ -56,7 +43,7 @@ public class StompWebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
         registry.setApplicationDestinationPrefixes("/app");
         registry.setUserDestinationPrefix("/user");
-        registry.enableStompBrokerRelay("/topic/")
+        registry.enableStompBrokerRelay("/topic/", "/queue/")
                 .setRelayHost(host)
                 .setRelayPort(port)
                 .setClientLogin(artemis.getUser())

@@ -30,7 +30,7 @@ client.onConnect = () => {
         }
     }
     for (const [destination, handler] of [
-        ['/topic/chat', display], ['/user/topic/private', display],
+        ['/topic/chat', display], ['/user/queue/private', display],
         ['/user/topic/errors', frame => addLine(frame.body)]
     ]) {
         const receipt = 'sub-' + destination;

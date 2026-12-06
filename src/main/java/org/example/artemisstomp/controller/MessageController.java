@@ -1,7 +1,6 @@
 package org.example.artemisstomp.controller;
 
 import java.security.Principal;
-import java.util.UUID;
 
 import org.springframework.messaging.handler.annotation.MessageExceptionHandler;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -14,6 +13,7 @@ import org.springframework.stereotype.Controller;
 @Controller
 public class MessageController {
 
+    private static final String PRIVATE_DESTINATION = "/queue/private";
     private final SimpMessagingTemplate messaging;
 
     public MessageController(SimpMessagingTemplate messaging) {
@@ -35,18 +35,13 @@ public class MessageController {
     public void privateMessage(Incoming input, Principal user) {
         String text = validatedText(input);
         String recipient = input.recipient();
-        if (recipient == null || recipient.length() != 36) {
-            throw new IllegalArgumentException("请输入有效的收件人聊天 ID。");
-        }
-        try {
-            recipient = UUID.fromString(recipient).toString();
-        } catch (IllegalArgumentException ex) {
-            throw new IllegalArgumentException("请输入有效的收件人聊天 ID。", ex);
+        if (recipient == null || !recipient.matches("[a-zA-Z0-9_-]{1,64}")) {
+            throw new IllegalArgumentException("请输入有效的收件人用户名。");
         }
         var message = new ChatMessage(user.getName(), recipient, text);
-        messaging.convertAndSendToUser(recipient, "/topic/private", message);
+        messaging.convertAndSendToUser(recipient, PRIVATE_DESTINATION, message);
         if (!recipient.equals(user.getName())) {
-            messaging.convertAndSendToUser(user.getName(), "/topic/private", message);
+            messaging.convertAndSendToUser(user.getName(), PRIVATE_DESTINATION, message);
         }
     }
 

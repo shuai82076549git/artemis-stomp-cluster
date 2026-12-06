@@ -28,13 +28,14 @@
 <main>
     <h1>聊天室</h1>
     <a href="monitor.html">查看 Artemis 监控</a>
+    <a href="logout">退出登录</a>
     <p id="status" role="status">正在连接…</p>
-    <label>我的聊天 ID<input id="identity" readonly placeholder="连接后生成"></label>
+    <label>当前登录用户<input id="identity" readonly></label>
     <h2>消息记录</h2>
     <ul id="history" role="log" style="overflow-wrap:anywhere;white-space:pre-wrap"></ul>
     <form id="chat">
         <label>发送方式<select id="mode"><option value="group">群聊</option><option value="private">私聊</option></select></label>
-        <div id="address" hidden><label>收件人聊天 ID<input id="recipient" placeholder="粘贴对方当前的聊天 ID"></label></div>
+        <div id="address" hidden><label>收件人用户名<input id="recipient" placeholder="输入对方的登录用户名"></label></div>
         <label>消息内容<textarea id="message" rows="3" maxlength="1000" required></textarea></label>
         <button id="send" disabled>发送</button>
     </form>

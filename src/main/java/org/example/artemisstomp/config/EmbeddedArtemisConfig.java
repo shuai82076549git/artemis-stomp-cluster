@@ -50,7 +50,7 @@ public class EmbeddedArtemisConfig {
     @Bean(destroyMethod = "close")
     JChannel discoveryChannel(DataSource dataSource) throws Exception {
         var tcp = new TCP();
-        tcp.setBindAddress(InetAddress.getByName(host)).setBindPort(port + 1).setPortRange(0);
+        tcp.setBindAddress(InetAddress.getByName(host)).setBindPort(port+1).setPortRange(0);
         var discovery = new JDBC_PING2().setDataSource(dataSource);
         var reliableMulticast = new NAKACK2().useMcastXmit(false);
         return new JChannel(tcp, discovery, new MERGE3(), new FD_ALL3(), reliableMulticast, new UNICAST3(), new STABLE(), new GMS(), new FRAG2());
